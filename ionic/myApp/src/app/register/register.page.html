@@ -1,0 +1,42 @@
+<ion-header>
+  <app-navigation-bar [title]="'Register'" class="title-center"></app-navigation-bar>
+</ion-header>
+
+
+<ion-content>
+  <div class="register-container">
+
+    <div class="register-box">
+
+      <ion-item>
+        <ion-label position="floating">Name</ion-label>
+        <ion-input [(ngModel)]="name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input [(ngModel)]="email"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Password</ion-label>
+        <ion-input type="password" [(ngModel)]="password"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Role</ion-label>
+        <ion-select [(ngModel)]="role">
+          <ion-select-option value="seeker">Seeker</ion-select-option>
+          <ion-select-option value="giver">Provider</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-button expand="block" (click)="register()">
+        REGISTER
+      </ion-button>
+    </div>
+
+  </div>
+  <app-navigation-buttons nextPage="/post-knowledge"></app-navigation-buttons>
+
+</ion-content>

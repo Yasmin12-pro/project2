@@ -1,0 +1,53 @@
+<ion-header>
+  <app-navigation-bar [title]="'Feed Knowledge'"></app-navigation-bar>
+</ion-header>
+
+
+<ion-content class="ion-content-center">
+
+
+
+  <div class="feed-container">
+
+    <ion-card *ngFor="let item of feedList">
+
+
+      <ion-card-header (click)="toggleDetails(item)" style="cursor:pointer">
+
+        <ion-card-title>
+          {{ item.title }}
+        </ion-card-title>
+
+        <ion-card-subtitle>
+          {{ item.category }}
+        </ion-card-subtitle>
+
+      </ion-card-header>
+
+
+      <ion-card-content *ngIf="item.showDetails">
+
+        <p>
+          {{ item.description }}
+        </p>
+
+        <p *ngIf="item.amount_type === 'Paid'">
+          💰 Amount: ₹ {{ item.amount }}
+        </p>
+
+        <p *ngIf="item.amount_type === 'Free'">
+          🆓 Free
+        </p>
+
+        <ion-button color="danger" (click)="deleteItem(item.id)">
+          Delete
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <app-navigation-buttons nextPage="/knowledge-details" [itemId]="selectedId">
+    </app-navigation-buttons>
+  </div>
+</ion-content>

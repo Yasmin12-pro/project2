@@ -1,0 +1,5 @@
+<ion-list>
+  <ion-item button *ngFor="let page of pages" (click)="goToPage(page.route)">
+    {{ page.name }}
+  </ion-item>
+</ion-list>

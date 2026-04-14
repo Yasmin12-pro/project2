@@ -1,0 +1,128 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start">
+      <ion-button (click)="toggleMenu()">
+        <ion-icon name="menu-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>
+      {{ title }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<div class="dropdown-menu" *ngIf="showMenu">
+
+
+  <div class="menu-item" (click)="navigateHome()">
+    <ion-icon name="home-outline"></ion-icon>
+
+  </div>
+
+
+  <div class="menu-item" (click)="toggleSettings()">
+    <ion-icon name="settings-outline"></ion-icon>
+
+  </div>
+
+  <div class="submenu" *ngIf="showSettings">
+    <div (click)="showAbout()">About</div>
+    <div (click)="showHelp()">Help</div>
+    <div (click)="logout()">Logout</div>
+  </div>
+
+
+  <div class="menu-item" (click)="toggleMorePages()">
+    <ion-icon name="grid-outline"></ion-icon>
+
+  </div>
+
+  <div class="submenu" *ngIf="showMorePages">
+
+    <div (click)="goPage('home')">Home</div>
+    <div (click)="goPage('login')">Login</div>
+    <div (click)="goPage('register')">Register</div>
+    <div (click)="goPage('post-knowledge')">Post Knowledge</div>
+    <div (click)="goPage('feed-knowledge')">Feed knowledge</div>
+    <div (click)="goPage('knowledge-details')">Knowledge Details</div>
+    <div (click)="goPage('profile-view')">Profile View</div>
+
+
+  </div>
+
+  <div class="menu-item" (click)="navigateProfile()">
+    <ion-icon name="person-outline"></ion-icon>
+
+  </div>
+
+
+  <div class="popup" *ngIf="aboutOpen">
+    <h3>About App</h3>
+    <p>
+      Knowledge Trading System is a web application designed to help users
+      share knowledge and discover useful information from others.
+    </p>
+
+    <p>
+      Users can register, post knowledge, explore posts shared by other users,
+      and manage their profile in a simple and interactive interface.
+    </p>
+
+    <p>
+      This application is built using Ionic, Angular, and Django technologies.
+    </p>
+
+    <button (click)="closePopup()">Close</button>
+  </div>
+
+
+
+  <div class="popup" *ngIf="helpOpen">
+    <h3>Help</h3>
+    <p>
+      Welcome to the Knowledge Trading System. This application allows users
+      to share knowledge and explore learning resources posted by others.
+    </p>
+
+    <p>
+      <b>How to use this app:</b>
+    </p>
+
+    <p>
+      1. First, go to the <b>Register</b> page and create your account by entering your name, email, password, and role.
+    </p>
+
+    <p>
+      2. After registering, you can navigate through the app using the menu icon on the top left.
+    </p>
+
+    <p>
+      3. Use <b>Post Knowledge</b> to share useful information, tips, or learning materials with other users.
+    </p>
+
+    <p>
+      4. In the <b>Feed Knowledge</b> section, you can view posts shared by other users and learn new things.
+    </p>
+
+    <p>
+      5. Click <b>Knowledge Details</b> to read more information about a specific post.
+    </p>
+
+    <p>
+      6. In the <b>Profile View</b> section, you can see your profile information and the posts you have created.
+    </p>
+
+    <p>
+      7. Use the <b>Settings</b> menu to open Help, About, or Logout options.
+    </p>
+
+    <p>
+      This platform is designed to help users learn, share ideas, and grow their knowledge together.
+    </p>
+    <button (click)="closePopup()">Close</button>
+  </div>
+
+</div>

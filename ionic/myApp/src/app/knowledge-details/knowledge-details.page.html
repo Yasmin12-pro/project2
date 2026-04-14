@@ -1,0 +1,69 @@
+<ion-header>
+  <app-navigation-bar [title]="'Knowledge Details'"></app-navigation-bar>
+
+</ion-header>
+
+<ion-content>
+
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{details?.title}}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>{{details?.description}}</p>
+
+      <p *ngIf="details?.amount_type == 'Free'">
+        🆓 Free
+      </p>
+
+      <p *ngIf="details?.amount_type == 'Paid'">
+        💰 Amount : ₹ {{details?.amount}}
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+
+  <ion-item>
+    <ion-input placeholder="Search Knowledge" [(ngModel)]="search">
+    </ion-input>
+  </ion-item>
+
+  <ion-button expand="medium" color="success" (click)="searchKnowledge()">
+    SEARCH
+  </ion-button>
+
+
+
+
+  <ion-card *ngFor="let item of searchResult">
+
+    <ion-card-header>
+      <ion-card-title>
+        {{item.title}}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        {{item.description}}
+      </p>
+
+      <p *ngIf="item.amount_type == 'Free'">
+        🆓 Free
+      </p>
+
+      <p *ngIf="item.amount_type == 'Paid'">
+        💰 ₹ {{item.amount}}
+      </p>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-buttons slot="end">
+    <app-navigation-buttons nextPage="/profile-view"></app-navigation-buttons>
+  </ion-buttons>
+</ion-content>

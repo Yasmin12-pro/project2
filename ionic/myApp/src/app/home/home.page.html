@@ -1,0 +1,38 @@
+<ion-header>
+  <app-navigation-bar [title]="'Knowledge Trading System'"></app-navigation-bar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="banner" color="primary">
+    <h2>Welcome to Knowledge Platform</h2>
+    <p>
+      A centralized platform to share, access, and improve academic knowledge
+      among students and learners.
+    </p>
+  </div><br><br>
+
+
+  <div class="content-row">
+
+    <ion-card-content>
+      <ul class="points">
+        <li>📘 Share your knowledge</li>
+        <li>📚 Learn from others</li>
+        <li>🎓 Improve your skills</li>
+      </ul>
+    </ion-card-content>
+
+
+    <ion-button size="small" (click)="goRegister()">
+      Register
+    </ion-button>
+
+    <ion-button size="small" (click)="goLogin()">
+      Login
+    </ion-button>
+
+    <img src="assets/images/learning.jpg" class="banner-img">
+
+  </div>
+
+</ion-content>

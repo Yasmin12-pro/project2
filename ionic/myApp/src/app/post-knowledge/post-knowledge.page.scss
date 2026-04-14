@@ -1,0 +1,117 @@
+ion-content {
+    --background: linear-gradient(teal, white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    height: 100vh;
+
+
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25) 80px, transparent 81px),
+        radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.2) 100px, transparent 101px),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.15) 70px, transparent 71px);
+}
+
+
+.form-card {
+    width: 100%;
+    max-width: 375px;
+    background: silver;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+
+    border: 4px solid transparent;
+    background-image: linear-gradient(silver, silver),
+        linear-gradient(45deg, red, yellow, blue, lime);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+
+
+ion-item {
+    --background: white;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid #e3e6ff;
+}
+
+
+ion-select {
+    width: 100%;
+}
+
+
+
+ion-radio-group {
+    background: silver;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+
+
+ion-radio-group ion-item {
+    --background: transparent;
+    border: none;
+}
+
+
+
+.submit-btn {
+    margin-top: 15px;
+    height: 45px;
+    font-weight: 600;
+    border-radius: 12px;
+    --background: yellow;
+}
+
+ion-title {
+    font-weight: 700;
+}
+
+
+
+ion-toolbar {
+    --background: magenta;
+    --color: white;
+    font-style: italic;
+}
+
+app-navigation-buttons {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+.custom-header {
+    --background: #ff9800;
+    --color: white;
+}
+
+@media (max-width: 480px) {
+
+    .form-card {
+        width: 95%;
+        padding: 12px;
+    }
+
+    ion-item {
+        font-size: 14px;
+    }
+
+    ion-title {
+        font-size: 18px;
+    }
+
+    .submit-btn {
+        height: 40px;
+        font-size: 14px;
+    }
+
+}

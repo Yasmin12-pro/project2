@@ -1,0 +1,48 @@
+<ion-header>
+  <app-navigation-bar [title]="'Profile View'"></app-navigation-bar>
+</ion-header>
+
+<ion-content class="profile-view-content">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>User Details</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+
+      <ion-item>
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input [value]="name" readonly></ion-input>
+      </ion-item>
+
+
+      <ion-item>
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input [value]="email" readonly></ion-input>
+      </ion-item>
+
+
+      <ion-item>
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input type="password" [value]="password" readonly></ion-input>
+      </ion-item>
+
+
+      <ion-item>
+        <ion-input [value]="role" readonly></ion-input>
+      </ion-item>
+
+
+
+      <ion-item *ngFor="let post of posts">
+        <ion-label>{{post.title}}</ion-label>
+      </ion-item>
+
+
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

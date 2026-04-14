@@ -1,0 +1,69 @@
+<ion-header>
+  <app-navigation-bar [title]="'Post Knowledge'"></app-navigation-bar>
+
+
+</ion-header>
+
+<ion-content scroll-y="false" class="no scroll">
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="10" size-md="5">
+
+        <div class="form-card">
+
+          <form (ngSubmit)="submit()">
+
+            <ion-item>
+              <ion-select placeholder="Select category" [(ngModel)]="formData.category" name="category">
+                <ion-select-option value="Higher Studies">Higher Studies</ion-select-option>
+                <ion-select-option value="Career Guidance">Career Guidance</ion-select-option>
+                <ion-select-option value="Interview Experience">Interview Experience</ion-select-option>
+                <ion-select-option value="Programming">Programming</ion-select-option>
+                <ion-select-option value="Jobs">Jobs</ion-select-option>
+                <ion-select-option value="Skill Development">Skill Development</ion-select-option>
+                <ion-select-option value="Business Guidance">Business Guidance</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item>
+              <ion-input placeholder="Enter title" [(ngModel)]="formData.title" name="title"></ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-textarea rows="4" placeholder="Explain clearly" [(ngModel)]="formData.description"
+                name="description">
+              </ion-textarea>
+            </ion-item>
+
+            <ion-radio-group [(ngModel)]="formData.amount_type" name="amount_type">
+
+              <ion-item>
+                <ion-label>Free</ion-label>
+                <ion-radio value="Free"></ion-radio>
+              </ion-item>
+
+              <ion-item>
+                <ion-label>Paid</ion-label>
+                <ion-radio value="Paid"></ion-radio>
+              </ion-item>
+
+            </ion-radio-group>
+
+            <ion-item *ngIf="formData.amount_type === 'Paid'">
+              <ion-label position="stacked">Amount</ion-label>
+              <ion-input type="number" [(ngModel)]="formData.amount" name="amount"></ion-input>
+            </ion-item>
+
+            <ion-button type="submit" expand="block" class="submit-btn">
+              Submit
+            </ion-button>
+
+          </form>
+
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <app-navigation-buttons nextPage="/feed-knowledge"></app-navigation-buttons>
+
+</ion-content>
